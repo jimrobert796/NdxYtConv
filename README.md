@@ -121,11 +121,6 @@ pipx uninstall ndxYtConv      # desinstalar
 
 Para desarrollo, instala con `pipx install -e .` (modo editable) y tus cambios se reflejan sin reinstalar.
 
-### Ejecutable compilado (Windows)
-
-1. Descarga el archivo ZIP `NdxYtConver Winver-x64.zip`
-2. Descomprime el contenido
-3. Ejecuta `NdxYtConver.exe`
 
 ## Solución de problemas
 
@@ -164,7 +159,6 @@ pip install -e .
 ndxytconv-web
 ```
 
-Las herramientas de empaquetado (PyInstaller) se instalan aparte: `pip install -r requirements.txt`.
 
 ### Docker
 
@@ -198,7 +192,7 @@ ndxYtConv
 ```bash
 Usage: ndxYtConv.py [-h] {mp3,mp4,info,streams} ...
 
-NdxYtConv - ver 1.3.1
+NdxYtConv - ver 1.3.2
 
 positional arguments:
   {mp3,mp4,info,streams}
