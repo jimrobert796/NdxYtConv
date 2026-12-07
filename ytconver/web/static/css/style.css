@@ -1,11 +1,15 @@
-/* ===== ESCALADO GLOBAL ===== */
-.scale-app {
-    transform: scale(0.8);
-    transform-origin: top center;
-    width: 125%; /* compensa el scale */
-}
+/* =========================================================
+   NdxYtConv
+   Estilos base pensados para teléfono (mobile-first).
+   Los breakpoints de abajo solo van AGREGANDO para pantallas
+   más grandes: 576px, 768px, 992px, 1200px y 1400px.
+   ========================================================= */
 
 /* ===== BASE ===== */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     background-color: #1D1D1D;
     font-family: "Inter", sans-serif;
@@ -13,20 +17,21 @@ body {
     font-style: normal;
     margin: 0;
     padding: 0;
+    overflow-x: hidden; /* evita el scroll horizontal en móvil */
 }
 
 /* ===== HEADER ===== */
 header {
     background-color: #181818;
     border-bottom: 2px solid #656565;
-    padding: 10px 20px;
+    padding: 10px 16px;
     font-weight: bold;
     user-select: none;
 }
 
 .header-content {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
 }
 
@@ -43,12 +48,12 @@ header {
 /* ===== TEXTOS ===== */
 #text-centro {
     color: #35E6D2;
-    font-size: 34.38px;
+    font-size: 30px;
 }
 
-#text-instrucciones {
+.titulo-seccion {
     color: #35E6D2;
-    font-size: 20.32px;
+    font-size: 18px;
 }
 
 /* ===== INPUTS ===== */
@@ -56,7 +61,8 @@ header {
     background-color: #2B2B2B;
     border: 3.76px solid #5C5F5E;
     color: #CAD0CE;
-    font-size: 12.95px;
+    font-size: 16px; /* 16px evita el zoom automático de iOS al enfocar */
+    transition: border-color 0.2s;
 }
 
 .custom-input::placeholder {
@@ -67,29 +73,56 @@ header {
     background-color: #1D1D1D;
     border: 3.76px solid #5C5F5E;
     color: #CAD0CE;
-    font-size: 12.95px;
+    font-size: 16px;
+    transition: border-color 0.2s;
 }
 
-/* ===== CALIDADES ===== */
+.custom-input:focus,
+.custom-select:focus {
+    background-color: #2B2B2B;
+    color: #CAD0CE;
+    border-color: #35E6D2;
+    box-shadow: none;
+}
+
+/* ===== CALIDADES (móvil: 3 columnas, "Calidad máxima" ocupa la fila final) ===== */
 #calidades {
-    display: flex;
-    justify-content: center;
-    gap: 19px;
-    margin: 10px;
-} 
- 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+    padding: 0 12px;
+}
+
 .quality-btn {
     background-color: #2B2B2B;
     border: 2.15px solid #7F8381;
     color: #CAD0CE;
-    width: 88.75px;
-    height: 70.57px;
-    font-size: 13.99px;
-    margin: 20px 0;
+    width: 100%;
+    height: 54px;
+    margin: 0;
+    padding: 4px;
+    font-size: 12px;
+    line-height: 1.2;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.quality-btn:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+    font-weight: bold;
 }
 
 .quality-btn:hover {
-    border-color: #444;
+    border-color: #35E6D2;
+    color: #FFFFFF;
+}
+
+/* Botón seleccionado: agrega la clase "active" desde el JS */
+.quality-btn.active {
+    border-color: #35E6D2;
+    color: #35E6D2;
 }
 
 /* ===== BOTÓN CONVERTIR ===== */
@@ -97,23 +130,64 @@ header {
     background-color: #1D1D1D;
     border: 3.76px solid #444;
     color: #FFFFFF;
-    font-size: 12.95px;
-    width: 735px;
-    margin: 18px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 340px;
+    margin: 18px 0;
+    padding: 10px 16px;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .convert-btn:hover {
     background-color: #444;
     color: #ffffff;
+    border-color: #35E6D2;
 }
 
-/* ===== SECCIONES TEXTO ===== */
+/* ===== SECCIONES DE TEXTO ===== */
 .instructions,
 .informacion,
 .por-que-uso {
-    font-size: 15.28px;
-    padding-left: 269px;
-    padding-right: 269px;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Pasos numerados (lista <ol class="paso-paso">) */
+.paso-paso {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: paso;
+}
+
+.paso-paso li {
+    counter-increment: paso;
+    position: relative;
+    margin-bottom: 8px;
+    padding: 10px 12px 10px 48px;
+    background-color: #181818;
+    border: 2px solid #444;
+    border-radius: 10px;
+    color: #CAD0CE;
+}
+
+.paso-paso li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #35E6D2;
+    color: #1D1D1D;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 /* ===== FOOTER ===== */
@@ -123,25 +197,25 @@ footer {
 }
 
 .footer-text {
-    padding-left: 269px;
-    padding-right: 269px;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
-/* ===== EXTRAS ===== */
-#pequeña-linea {
-    margin: 20px auto;
-    width: 320px;
-}
-
-#tumbnail {
+/* ===== INFORMACIÓN DEL VIDEO ===== */
+#thumbnail {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
     border: 2.76px solid #00c4cc;
-    border-radius: 3.76px;
+    border-radius: 10px;
     margin-bottom: 15px;
 }
 
 #titulo-yt {
     color: #35E6D2;
-    font-size: 16.28px;
+    font-size: 18px;
+    line-height: 1.3;
+    overflow-wrap: anywhere; /* títulos largos no rompen el diseño */
 }
 
 #nombre-canal {
@@ -149,327 +223,247 @@ footer {
     font-size: 16.28px;
 }
 
-/* ===== BOTONES DESCARGA ===== */
+/* ===== BOTONES DESCARGA (móvil: uno debajo del otro) ===== */
+.opciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
 .descargar-btn,
 .convertir-otro-btn {
     background-color: #1D1D1D;
     border: 3.76px solid #444;
     color: #FFFFFF;
-    font-size: 12.95px;
-    width: 230px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 !important; /* quita el me-3 de Bootstrap en móvil */
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .descargar-btn:hover,
 .convertir-otro-btn:hover {
     background-color: #444;
     color: #ffffff;
+    border-color: #35E6D2;
 }
 
-/* ===== OPCIONES ===== */
-.opciones {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-}
-
-/* ===== Js Notification Handler ===== */
-.alert{
+/* ===== NOTIFICACIONES (JS) ===== */
+.alert {
     background-color: #1D1D1D;
     border: 3.76px solid #444;
     color: #FFFFFF;
 }
 
+/* ===== FOCO VISIBLE CON TECLADO ===== */
+.btn:focus-visible {
+    outline: 2px solid #35E6D2;
+    outline-offset: 2px;
+    box-shadow: none;
+}
 
-/* ===== BREAKPOINTS DE BOOTSTRAP 5 ===== */
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
 
-/* ===== MÓVILES - CONFIGURACIÓN INTELIGENTE ===== */
 
-/* Móviles muy pequeños (<360px) - 2 columnas */
+/* =========================================================
+   BREAKPOINTS (de menor a mayor, cada uno suma al anterior)
+   ========================================================= */
+
+/* Teléfonos muy pequeños (<360px): 2 columnas */
 @media (max-width: 359.98px) {
     #calidades {
-        display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 5px;
-        padding: 0 5px;
-    }
-    
-    .quality-btn {
-        width: 100%;
-        height: 45px;
-        font-size: 10px;
-    }
-    
-    /* El último botón (Calidad Máxima) ocupa 2 columnas */
-    .quality-btn:last-child {
-        grid-column: span 2;
-        width: 60%;
-        justify-self: center;
+        padding: 0 6px;
     }
 
-    .convert-btn {
-        width: 90%;
-        max-width: 250px;
-    }
-}
-
-/* Móviles pequeños (360px - 479px) - 2 columnas mejoradas */
-@media (min-width: 360px) and (max-width: 479.98px) {
-    #calidades {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-        padding: 0 10px;
-    }
-    
     .quality-btn {
-        width: 100%;
-        height: 50px;
+        height: 48px;
         font-size: 11px;
     }
-    
-    .quality-btn:nth-child(5),
-    .quality-btn:nth-child(6) {
-        font-size: 10px; /* Para 720p y 1080p */
-    }
-    
+
     .quality-btn:last-child {
-        grid-column: span 2;
-        width: 50%;
-        justify-self: center;
-        font-weight: bold;
+        width: 60%;
     }
 
-    .convert-btn {
-        width: 280px;
+    #text-centro {
+        font-size: 26px;
     }
 }
 
-/* Móviles medianos (480px - 575px) - 3 columnas */
-@media (min-width: 480px) and (max-width: 575.98px) {
-    #calidades {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        padding: 0 15px;
-    }
-    
-    .quality-btn {
-        width: 100%;
-        height: 55px;
-        font-size: 12px;
-    }
-    
-    .quality-btn:nth-child(7) {
-        grid-column: span 3;
-        width: 33.33%;
-        justify-self: center;
-    }
-
-    .convert-btn {
-        width: 350px;
-    }
-    
-}
-
-/* XS - Extra Small (menos de 576px) - MÓVILES */
-@media (max-width: 575.98px) {
-    #calidades {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin: 10px 5px;
-    }
-    
-    .quality-btn {
-        width: calc(50% - 20px); /* 2 botones por fila */
-        max-width: 120px;
-        height: 50px;
-        margin: 3px;
-        font-size: 12px;
-    }
-
-    .convert-btn {
-        width: 340x;
-        margin: 18px;
-    }
-    .instructions,
-.informacion,
-.por-que-uso {
-    font-size: 8.28px;
-    padding-left: 29px;
-    padding-right: 29px;
-}
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
-}
-}
-
-/* SM (≥576px) */
+/* SM (≥576px): teléfono horizontal / tablet pequeña */
 @media (min-width: 576px) {
+    header {
+        padding: 10px 20px;
+    }
+
+    #text-centro {
+        font-size: 34.38px;
+    }
+
+    .titulo-seccion {
+        font-size: 20.32px;
+    }
+
+    .custom-input,
+    .custom-select {
+        font-size: 14px;
+    }
+
     #calidades {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 10px;
         margin: 10px 5px;
+        padding: 0;
     }
-    
-    .quality-btn {
-        width: calc(50% - 20px); /* 2 botones por fila */
-        max-width: 120px;
-        height: 50px;
-        margin: 3px;
+
+    .quality-btn,
+    .quality-btn:last-child {
+        width: 100px;
+        height: 56px;
         font-size: 12px;
+        font-weight: normal;
     }
+
     .convert-btn {
-    width: 420px;
-    margin: 18px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 15.28px;
-    padding-left: 40px;
-    padding-right: 40px;
-}
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
+        max-width: none;
+        width: 420px;
+        font-size: 12.95px;
+    }
+
+    .opciones {
+        flex-direction: row;
+        gap: 9px;
+    }
+
+    .descargar-btn,
+    .convertir-otro-btn {
+        width: 230px;
+        max-width: none;
+        font-size: 12.95px;
+    }
+
+    .instructions,
+    .informacion,
+    .por-que-uso {
+        font-size: 15.28px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .footer-text {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    #titulo-yt {
+        font-size: 20px;
+    }
 }
 
-}
-
-/* MD - Medium (≥768px) */
+/* MD (≥768px): tablet */
 @media (min-width: 768px) {
     #calidades {
-    gap: 7px;
-    } 
-    
-    .quality-btn {
-        width: 60px;
-        height: 55.57px;
-        margin: 5px 0;
-        font-size: 9px;
+        gap: 7px;
     }
 
-    .convert-btn {
-    width: 455px;
-    margin: 18px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 20.28px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 15.28px;
-    padding-left: 169px;
-    padding-right: 269px;
-}
-
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
-}
-}
-
-/* LG - Large (≥992px) */
-@media (min-width: 992px) {
-     #calidades {
-    gap: 15px;
-    } 
-    
-    .quality-btn {
-        width: 75px;
-        height: 70.57px;
-        margin: 10px 0;
+    .quality-btn,
+    .quality-btn:last-child {
+        width: 80px;
+        height: 60px;
         font-size: 11px;
     }
 
     .convert-btn {
-    width: 615px;
-    margin: 18px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 15.28px;
-    padding-left: 169px;
-    padding-right: 269px;
+        width: 455px;
+    }
+
+    .instructions,
+    .informacion,
+    .por-que-uso,
+    .footer-text {
+        padding-left: 100px;
+        padding-right: 100px;
+    }
 }
 
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
-}
-
-}
-
-/* XL - Extra Large (≥1200px) */
-@media (min-width: 1200px) {
+/* LG (≥992px): laptop */
+@media (min-width: 992px) {
     #calidades {
-    gap: 20px;
-    } 
-    
-    .quality-btn {
+        gap: 15px;
+    }
+
+    .quality-btn,
+    .quality-btn:last-child {
         width: 88px;
         height: 70.57px;
-        margin: 10px 0;
+        font-size: 12px;
+    }
+
+    .convert-btn {
+        width: 615px;
+    }
+
+    .instructions,
+    .informacion,
+    .por-que-uso,
+    .footer-text {
+        padding-left: 169px;
+        padding-right: 169px;
+    }
+}
+
+/* XL (≥1200px): escritorio */
+@media (min-width: 1200px) {
+    #calidades {
+        gap: 20px;
+    }
+
+    .quality-btn,
+    .quality-btn:last-child {
         font-size: 13px;
     }
 
     .convert-btn {
-    width: 740px;
-    margin: 18px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 15.28px;
-    padding-left: 269px;
-    padding-right: 269px;
-}
+        width: 740px;
+    }
 
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
-}
+    .instructions,
+    .informacion,
+    .por-que-uso,
+    .footer-text {
+        padding-left: 269px;
+        padding-right: 269px;
+    }
 }
 
-
-
-/* XXL - Extra extra large (≥1400px) */
+/* XXL (≥1400px): pantallas grandes */
 @media (min-width: 1400px) {
-    #calidades {
-    gap: 20px;
-    } 
-    
-    .quality-btn {
+    .quality-btn,
+    .quality-btn:last-child {
         width: 105px;
         height: 80.57px;
-        margin: 20px 0;
         font-size: 14px;
     }
 
     .convert-btn {
-    width: 855px;
-    margin: 18px;
-}
-.instructions,
-.informacion,
-.por-que-uso {
-    font-size: 15.28px;
-    padding-left: 369px;
-    padding-right: 269px;
-}
+        width: 855px;
+    }
 
-.footer-text {
-        padding-left: 29px;
-    padding-right: 29px;
-}
+    .instructions,
+    .informacion,
+    .por-que-uso,
+    .footer-text {
+        padding-left: 319px;
+        padding-right: 319px;
+    }
 }
